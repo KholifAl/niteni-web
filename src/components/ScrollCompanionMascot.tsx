@@ -3,6 +3,7 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
@@ -30,8 +31,15 @@ export function ScrollCompanionMascot() {
     typeof window !== 'undefined' ? window.innerWidth < 1024 : false
   );
   const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
+  const [isAtTop, setIsAtTop] = useState(() =>
+    typeof window !== 'undefined' ? window.scrollY < 80 : true
+  );
 
   const { scrollY, scrollYProgress } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setIsAtTop(latest < 80);
+  });
 
   // Ultra-silky, slow-trailing spring progression
   const smoothProgress = useSpring(scrollYProgress, {
@@ -192,7 +200,9 @@ export function ScrollCompanionMascot() {
   return (
     <div
       aria-hidden="false"
-      className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+      className={`pointer-events-none fixed inset-0 overflow-hidden ${
+        isAtTop ? 'z-30' : 'z-10'
+      }`}
     >
       <motion.div
         style={{
