@@ -84,7 +84,8 @@ const CHAPTERS: FeatureChapter[] = [
 ];
 
 export const FEATURE_DESKTOP_PHONE_WIDTH_CLASS = 'w-[268px]';
-export const FEATURE_MOBILE_PHONE_WIDTH_CLASS = 'w-[144px] sm:w-[172px]';
+export const FEATURE_MOBILE_PHONE_WIDTH_CLASS =
+  'w-[min(232px,calc((100svh-15.5rem)*0.46))] sm:w-[min(264px,calc((100svh-17rem)*0.46))]';
 
 interface StickyFeatureShowcaseProps {
   desktopContainerRef?: RefObject<HTMLDivElement | null>;
@@ -389,7 +390,7 @@ export function StickyFeatureShowcase({
         <div ref={mobileRef} className="relative h-[280vh] lg:hidden">
           <div
             ref={mobileStickyRef}
-            className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col items-center justify-center gap-6 overflow-x-clip border-y border-maroon-700/8 px-5 py-5 sm:gap-8 sm:px-6 sm:py-6"
+            className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col items-center justify-center gap-3.5 overflow-x-clip border-y border-maroon-700/8 px-5 py-3 sm:gap-5 sm:px-6 sm:py-5"
           >
             {/* Subtle background chapter watermark */}
             <div
@@ -443,7 +444,7 @@ export function StickyFeatureShowcase({
               </div>
 
               {/* Fixed-min-height copy block so bottom phone anchor never shifts */}
-              <div className="mt-4 flex min-h-[96px] w-full flex-col items-center justify-start sm:mt-5 sm:min-h-[96px]">
+              <div className="mt-3 flex min-h-[84px] w-full flex-col items-center justify-start sm:mt-4 sm:min-h-[88px]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={activeChapter.id}
