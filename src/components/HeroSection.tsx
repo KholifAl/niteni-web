@@ -63,24 +63,24 @@ export function HeroSection({
       </motion.div>
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-7 px-5 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-        {/* Left copy column — centered on mobile, left-aligned on desktop */}
+        {/* Left copy column — left-aligned on mobile & desktop, with top-right room for mascot on mobile */}
         <motion.div
           style={{ y: copyY }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-20 flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left"
+          className="relative z-20 flex flex-col items-start text-left lg:col-span-6"
         >
-          <h1 className="text-[2rem] leading-[1.12] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.07]">
+          <h1 className="pr-14 text-[2rem] leading-[1.12] font-extrabold tracking-tight text-ink sm:pr-16 sm:text-5xl lg:pr-0 lg:text-[3.5rem] lg:leading-[1.07]">
             Catat Keuangan &amp;{' '}
             <span className="text-maroon-gradient">Atur Jatah Harian</span> Lebih Rapi.
           </h1>
 
-          <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-ink-muted sm:mt-5 sm:max-w-lg sm:text-lg">
+          <p className="mt-4 max-w-sm pr-8 text-[15px] leading-relaxed text-ink-muted sm:mt-5 sm:max-w-lg sm:pr-0 sm:text-lg">
             Aplikasi Android untuk catat pemasukan, atur budget siklus, dan lihat porsi pengeluaran. Langsung pakai tanpa akun, data tersimpan di HP sendiri.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:mt-6 sm:gap-4 lg:justify-start">
+          <div className="mt-5 flex flex-wrap items-center justify-start gap-3.5 sm:mt-6 sm:gap-4">
             <DownloadButton
               onRequestDownload={onRequestDownload}
               variant="primary"
