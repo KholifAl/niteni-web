@@ -76,7 +76,7 @@ export function PhoneMockup({
                 aria-hidden={!isActive}
                 loading="eager"
                 decoding="async"
-                className={`absolute inset-0 h-full w-full object-cover object-top select-none ${
+                className={`absolute inset-0 h-full w-full object-cover object-top select-none transition-opacity duration-150 ease-out motion-reduce:transition-none ${
                   isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
                 }`}
                 draggable={false}
