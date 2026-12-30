@@ -101,6 +101,12 @@ interface StickyFeatureShowcaseProps {
   onActiveIndexChange?: (index: number) => void;
 }
 
+const FEATURE_SLIDES = CHAPTERS.map(({ id, image, imageAlt }) => ({
+  id,
+  src: image,
+  alt: imageAlt,
+}));
+
 function ShowcaseVisual({
   chapter,
   isMobileStage = false,
@@ -114,23 +120,14 @@ function ShowcaseVisual({
 
   return (
     <div className="relative flex w-full items-center justify-center">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={chapter.id}
-          initial={{ opacity: 0, y: 16, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -12, scale: 0.97 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex flex-col items-center"
-        >
-          <div className={`relative ${singleWidthClass}`}>
-            <PhoneMockup
-              src={chapter.image}
-              alt={chapter.imageAlt}
-            />
-          </div>
-        </motion.div>
-      </AnimatePresence>
+      <div className={`relative ${singleWidthClass}`}>
+        <PhoneMockup
+          src={chapter.image}
+          alt={chapter.imageAlt}
+          slides={FEATURE_SLIDES}
+          activeSlideId={chapter.id}
+        />
+      </div>
     </div>
   );
 }

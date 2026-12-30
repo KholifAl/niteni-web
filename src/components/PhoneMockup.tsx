@@ -1,6 +1,14 @@
+export interface PhoneScreenSlide {
+  id: string;
+  src: string;
+  alt: string;
+}
+
 interface PhoneMockupProps {
   src: string;
   alt: string;
+  slides?: PhoneScreenSlide[];
+  activeSlideId?: string;
   className?: string;
   compact?: boolean;
 }
@@ -8,6 +16,8 @@ interface PhoneMockupProps {
 export function PhoneMockup({
   src,
   alt,
+  slides,
+  activeSlideId,
   className = '',
   compact = false,
 }: PhoneMockupProps) {
@@ -55,14 +65,34 @@ export function PhoneMockup({
               : 'top-2 h-2.5 w-2.5 sm:top-2.5 sm:h-3 sm:w-3'
           }`}
         />
-        <img
-          src={src}
-          alt={alt}
-          loading="eager"
-          decoding="async"
-          className="h-full w-full object-cover object-top select-none"
-          draggable={false}
-        />
+        {slides && slides.length > 0 ? (
+          slides.map((slide) => {
+            const isActive = slide.id === activeSlideId;
+            return (
+              <img
+                key={slide.id}
+                src={slide.src}
+                alt={isActive ? slide.alt : ''}
+                aria-hidden={!isActive}
+                loading="eager"
+                decoding="async"
+                className={`absolute inset-0 h-full w-full object-cover object-top select-none ${
+                  isActive ? 'opacity-100' : 'pointer-events-none opacity-0'
+                }`}
+                draggable={false}
+              />
+            );
+          })
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            loading="eager"
+            decoding="async"
+            className="h-full w-full object-cover object-top select-none"
+            draggable={false}
+          />
+        )}
         {/* Subtle diagonal glass sheen */}
         <div
           aria-hidden="true"
