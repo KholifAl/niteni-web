@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Exact Niteni Maroon Palette sampled from app screenshots */
+  --color-maroon-950: #4A091B;
+  --color-maroon-900: #640E27;
+  --color-maroon-800: #721C35;
+  --color-maroon-700: #7E1937;
+  --color-maroon-600: #941C38;
+  --color-maroon-500: #A32A49;
+  --color-maroon-400: #D63D4F;
+
+  /* Soft Rose / Blush Accents */
+  --color-rose-200: #F9CEE2;
+  --color-rose-100: #FFE2E4;
+  --color-rose-50: #FDEAF0;
+
+  /* Warm Canvas & Ink Neutrals */
+  --color-canvas: #FCF7F4;
+  --color-canvas-tint: #FFF5F6;
+  --color-ink: #1F1216;
+  --color-ink-muted: #5E4B51;
+  --color-ink-subtle: #8F7A80;
+
+  /* Semantic & Mascot Accents */
+  --color-gold: #FCB86F;
+  --color-coral: #E35839;
+  --color-income: #159A6B;
+  --color-income-soft: #DDF9EE;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(180deg, #FFF7F8 0%, #FCF7F4 42%, #FAF3EF 100%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: rgba(126, 25, 55, 0.16);
+    color: var(--color-maroon-900);
+  }
+}
+
+.glass-nav {
+  background: rgba(252, 247, 244, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(126, 25, 55, 0.09);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(126, 25, 55, 0.1);
+  box-shadow: 0 12px 28px -18px rgba(100, 14, 39, 0.16);
+}
+
+.text-maroon-gradient {
+  background: linear-gradient(135deg, #A32A49 0%, #7E1937 55%, #640E27 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.shimmer-btn:hover::after {
+  animation: shimmer-sweep 0.85s ease forwards;
+}
