@@ -51,7 +51,7 @@ const CHAPTERS: FeatureChapter[] = [
     title: 'Catatan Harian & Mode Privasi',
     shortTitle: 'Privasi',
     description:
-      'Cek catatan per tanggal dan sembunyikan semua nominal sekali ketuk saat buka aplikasi di tempat umum.',
+      'Cek catatan per tanggal dan sembunyikan nominal sekali ketuk di tempat umum.',
     detail: 'Data tersimpan lokal di HP sendiri, tanpa perlu daftar akun atau login.',
     icon: EyeOff,
     image: privasiImg,
