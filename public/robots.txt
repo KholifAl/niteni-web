@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://niteni.tinulung.id/sitemap.xml
