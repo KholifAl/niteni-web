@@ -8,13 +8,8 @@ import {
   type MotionValue,
 } from 'framer-motion';
 import { CheckCircle2, Download, Settings } from 'lucide-react';
-import { RELEASE_INFO } from '../config/release';
 import { usePointerCapabilities } from '../hooks/usePointerCapabilities';
 import { TiltCard } from './TiltCard';
-
-interface InstallStripProps {
-  onRequestDownload: () => void;
-}
 
 const STEPS = [
   {
@@ -124,7 +119,7 @@ function MobileInstallSlideCard({
   );
 }
 
-export function InstallStrip({ onRequestDownload }: InstallStripProps) {
+export function InstallStrip() {
   const { prefersReducedMotion } = usePointerCapabilities();
   const mobileTrackRef = useRef<HTMLDivElement>(null);
   const firstCardRef = useRef<HTMLDivElement>(null);
@@ -228,24 +223,6 @@ export function InstallStrip({ onRequestDownload }: InstallStripProps) {
             <p className="mt-1.5 text-sm text-ink-muted">
               Tiga langkah pasang Niteni di HP Android.
             </p>
-            {RELEASE_INFO.apkUrl || RELEASE_INFO.releaseUrl ? (
-              <a
-                href={RELEASE_INFO.apkUrl ?? RELEASE_INFO.releaseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 cursor-pointer text-sm font-bold text-maroon-800 underline underline-offset-4"
-              >
-                Unduh APK
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={onRequestDownload}
-                className="mt-3 cursor-pointer text-sm font-bold text-maroon-800 underline underline-offset-4"
-              >
-                Unduh APK
-              </button>
-            )}
 
             <div className="mt-7 flex w-full flex-col gap-4">
               {STEPS.map((step) => {
@@ -284,26 +261,6 @@ export function InstallStrip({ onRequestDownload }: InstallStripProps) {
               <p className="mt-1.5 text-sm text-ink-muted">
                 Tiga langkah pasang Niteni di HP Android.
               </p>
-              {RELEASE_INFO.apkUrl || RELEASE_INFO.releaseUrl ? (
-                <a
-                  href={RELEASE_INFO.apkUrl ?? RELEASE_INFO.releaseUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-rose-50 px-4 py-1.5 text-xs font-bold text-maroon-800 ring-1 ring-maroon-700/15 transition-colors hover:bg-rose-100"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Unduh APK</span>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onRequestDownload}
-                  className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-rose-50 px-4 py-1.5 text-xs font-bold text-maroon-800 ring-1 ring-maroon-700/15 transition-colors hover:bg-rose-100"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Unduh APK</span>
-                </button>
-              )}
             </div>
 
             {/* Horizontal Sliding Track */}
@@ -375,25 +332,6 @@ export function InstallStrip({ onRequestDownload }: InstallStripProps) {
                 Tiga langkah pasang Niteni di HP Android.
               </p>
             </div>
-
-            {RELEASE_INFO.apkUrl || RELEASE_INFO.releaseUrl ? (
-              <a
-                href={RELEASE_INFO.apkUrl ?? RELEASE_INFO.releaseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cursor-pointer text-sm font-bold text-maroon-800 underline underline-offset-4 transition-colors hover:text-maroon-600"
-              >
-                Unduh APK
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={onRequestDownload}
-                className="cursor-pointer text-sm font-bold text-maroon-800 underline underline-offset-4 transition-colors hover:text-maroon-600"
-              >
-                Unduh APK
-              </button>
-            )}
           </div>
 
           <div className="mt-8 grid grid-cols-3 gap-4">

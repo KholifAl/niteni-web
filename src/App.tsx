@@ -87,7 +87,7 @@ export default function App() {
           {route === '/' ? (
             <>
               <HeroToFeaturesStage onRequestDownload={openDownloadModal} />
-              <InstallStrip onRequestDownload={openDownloadModal} />
+              <InstallStrip />
             </>
           ) : (
             <SupportPages

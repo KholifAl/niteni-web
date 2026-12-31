@@ -16,7 +16,7 @@ function formatRupiah(amount: number): string {
 }
 
 export function TraktirCilokModal({ isOpen, onClose }: TraktirCilokModalProps) {
-  const [selectedPreset, setSelectedPreset] = useState<number | 'custom'>('custom');
+  const [selectedPreset, setSelectedPreset] = useState<number | 'custom'>(5000);
   const [customValue, setCustomValue] = useState('5000');
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
 
