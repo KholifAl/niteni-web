@@ -16,7 +16,7 @@ import {
 } from './pages/SupportPages';
 
 const ROUTE_TITLES: Record<AppRoute, string> = {
-  '/': 'Niteni — Pencatat Keuangan & Pelacak Mutasi Pribadi',
+  '/': 'Niteni - Pencatat Keuangan Pribadi',
   '/privacy-policy': 'Kebijakan Privasi | Niteni',
   '/disclaimer': 'Sanggahan (Disclaimer) | Niteni',
   '/terms': 'Syarat & Ketentuan | Niteni',
